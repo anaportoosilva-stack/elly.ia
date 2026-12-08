@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --elly-bg: #F6F4FA;
+    --elly-surface: #FFFFFF;
+    --elly-surface-elevated: #EFEAF8;
+    --elly-border: #DDD4EE;
+    --elly-text: #161024;
+    --elly-muted: #5A5070;
+    --elly-accent: #7C3AED;
+    --elly-accent-bright: #9333EA;
+    --elly-dvh: 100dvh;
+    --elly-vv-top: 0px;
+  }
+
+  .dark {
+    --elly-bg: #080610;
+    --elly-surface: #15111F;
+    --elly-surface-elevated: #1D172B;
+    --elly-border: #2B2242;
+    --elly-text: #F5F2FA;
+    --elly-muted: #A79BBF;
+    --elly-accent: #7C3AED;
+    --elly-accent-bright: #A855F7;
+  }
+
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: var(--elly-bg);
+    color: var(--elly-text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (max-width: 1023px) {
+    #elly-app-root {
+      min-width: 0;
+      max-width: 100vw;
+    }
+
+    #elly-app-root[data-title-size="grande"] h1,
+    #elly-app-root[data-title-size="muito-grande"] h1,
+    #elly-app-root[data-title-size="grande"] .elly-view-title,
+    #elly-app-root[data-title-size="muito-grande"] .elly-view-title {
+      font-size: clamp(1.45rem, 7vw, 2.1rem);
+      line-height: 1.08;
+    }
+
+    #elly-app-root[data-menu-size="grande"] nav button,
+    #elly-app-root[data-menu-size="muito-grande"] nav button,
+    #elly-app-root[data-menu-size="grande"] nav a,
+    #elly-app-root[data-menu-size="muito-grande"] nav a {
+      font-size: clamp(0.68rem, 2.5vw, 0.84rem);
+    }
+  }
+
+  #root {
+    min-height: 100dvh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  @media (max-width: 1023px), (pointer: coarse) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+    textarea,
+    select {
+      font-size: 16px !important;
+      scroll-margin-top: 84px;
+      scroll-margin-bottom: 140px;
+    }
+
+    textarea[data-chat-composer='true'] {
+      scroll-margin-top: 0 !important;
+      scroll-margin-bottom: 0 !important;
+    }
+  }
+
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.elly-card {
+  background-color: var(--elly-surface);
+  border: 1px solid var(--elly-border);
+}
+
+.elly-surface-alt {
+  background-color: var(--elly-surface-elevated);
+  border: 1px solid var(--elly-border);
+}
+
+.elly-btn-primary {
+  background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px -6px rgba(124, 58, 237, 0.55);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease, box-shadow 150ms ease;
+}
+
+.elly-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 10px 28px -4px rgba(168, 85, 247, 0.65);
+}
+
+.elly-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.px-safe {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+#elly-app-root[data-title-size="pequeno"] h1,
+#elly-app-root[data-title-size="pequeno"] .elly-view-title {
+  font-size: calc(1.35rem * var(--elly-title-scale, 0.86));
+}
+
+#elly-app-root[data-title-size="grande"] h1,
+#elly-app-root[data-title-size="grande"] .elly-view-title {
+  font-size: calc(1.75rem * var(--elly-title-scale, 1.16));
+}
+
+#elly-app-root[data-title-size="muito-grande"] h1,
+#elly-app-root[data-title-size="muito-grande"] .elly-view-title {
+  font-size: calc(1.75rem * var(--elly-title-scale, 1.32));
+}
+
+#elly-app-root[data-menu-size="pequeno"] nav button,
+#elly-app-root[data-menu-size="pequeno"] nav a {
+  font-size: 0.72rem;
+}
+
+#elly-app-root[data-menu-size="grande"] nav button,
+#elly-app-root[data-menu-size="grande"] nav a {
+  font-size: 0.95rem;
+}
+
+#elly-app-root[data-menu-size="muito-grande"] nav button,
+#elly-app-root[data-menu-size="muito-grande"] nav a {
+  font-size: 1.04rem;
+}
+
+#elly-app-root[data-compact="true"] .elly-card {
+  padding: var(--elly-density-pad, 0.68rem);
+}
+
+#elly-app-root[data-reduce-motion="true"] *,
+#elly-app-root[data-reduce-motion="true"] *::before,
+#elly-app-root[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

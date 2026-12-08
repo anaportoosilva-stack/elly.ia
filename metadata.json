@@ -1,0 +1,6 @@
+{
+  "name": "ELLY.ia",
+  "description": "Plataforma de histórias interativas, RPGs narrativos multipersonagem, universos originais e conversas contínuas com IA.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
