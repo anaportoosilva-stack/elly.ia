@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# runtime data
+data/*.sqlite
+data/*.sqlite-*
+data/backups/
+
+# certificados TLS
+certs/
+*.pem
